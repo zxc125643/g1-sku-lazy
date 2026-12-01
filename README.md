@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/zxc125643/g1-sku-lazy/main/module/g1-ultra-5x.
 > GitHub 直链被墙时换 jsDelivr：
 > `https://cdn.jsdelivr.net/gh/zxc125643/g1-sku-lazy@main/module/g1-ultra-20x.sgmodule`
 
-**模块只管改写，证书还得你自己装**（下面第 2 步，装过一次就行）。
+**模块只管改写，证书还得你自己装**（下面第 2 步，装过一次就行）。装上模块后回订阅页看价格还是原价、付款弹窗也没变，就别在模块上耗了，直接用下面的手动版——手动版是最原始的写法，一定生效。
 
 ---
 
