@@ -1,39 +1,38 @@
 # ============================================================
-# 小火箭「正文重写」纯文本版（不用装模块，手填两条即可）
-# 位置：配置 → 当前配置右侧 (i) → 正文重写 → 右上角 + 
+# 小火箭「正文重写」纯文本版 —— 不用装模块，手填两条
+# 位置：配置 → 当前配置右侧 (i) → 正文重写 → 右上角 +
 # ============================================================
 #
-# 【条目 1】类型 http-response
-#   表达式： ^https://one\.google\.com/ai\?.*$
+# 【条目 1 · 20T 锚点】类型 http-response
+#   表达式： https://one.google.com/ai?
 #   值：     g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
 #
-#   → 20X Ultra，₺2949.99（约 ¥420）
-#   → 进订阅页点「5X」那一栏，价格只在 App Store 付款弹窗里变
+# 【条目 2 · 30T 锚点】类型 http-response
+#   表达式： https://one.google.com/ai?
+#   值：     com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
 #
-# 【条目 2】（可选，做 5X 才填；和条目 1 二选一，别同时开）
-#   类型：   http-response
-#   表达式： ^https://one\.google\.com/ai\?.*$
-#   值：     g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
-#
-#   → 5X Ultra，₺1989.99（约 ¥280）
+#   两条都指向 com.google.GoogleMobile.30tb.m（2949.99 里拉 / 20X）
+#   进订阅页点「5X」那一栏，价格只在 App Store 付款弹窗里变
 #
 # 【必做】HTTPS 解密
 #   配置 → (i) → HTTPS 解密
 #     开关：开
 #     域名：one.google.com
 #     证书：重新生成 → 安装描述文件 → 设置里手动信任
-#     「通过 HTTP/2 进行中间人攻击」：关（开着容易漏响应）
+#     「通过 HTTP/2 进行中间人攻击」：关
 #
 # ============================================================
-# 等价写法（想直接粘进 .conf 文件时用，注释掉的是备用锚点）
+# 等价写法（想直接写进 .conf 文件时用）
 # ============================================================
 #
 # [Body Rewrite]
-# http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
-#
-# 备用锚点（主锚点哪天消失了再换，一次只留一条生效）：
-# http-response ^https://one\.google\.com/ai\?.*$ com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
-# http-response ^https://one\.google\.com/ai\?.*$ 30tb\.ai\.pro\.m com.google.GoogleMobile.30tb.m
+# http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+# http-response https://one.google.com/ai? com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
 #
 # [MITM]
 # hostname = %APPEND% one.google.com
+#
+# ------------------------------------------------------------
+# 可选：只要 5X（1989.99 里拉），把上面两条的目标 30 换成 20
+# http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
+# http-response https://one.google.com/ai? com\.google\.one\.20tb\.m com.google.GoogleMobile.20tb.m

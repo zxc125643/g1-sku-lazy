@@ -1,0 +1,11 @@
+#!name=G1 土区 Ultra 懒人配置（20T / 30T 双锚点）
+#!desc=one.google.com/ai? 响应体两条替换：g1.ios.20tb.m.v2 与 com.google.one.30tb.m 统一指向 com.google.GoogleMobile.30tb.m。订阅页点 5X 入口，付款弹窗即 2949.99 里拉的 20X Ultra。需自备小火箭根证书并信任。
+#!author=YG
+#!system=ios
+
+[Body Rewrite]
+http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+http-response https://one.google.com/ai? com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com
