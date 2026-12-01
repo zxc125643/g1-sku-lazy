@@ -1,0 +1,14 @@
+#!name=G1 土区 Ultra 20X（严格版·带 QUIC 拦截）
+#!desc=和标准版规则一样，额外拦掉 UDP/443（QUIC/HTTP3），逼 Google 回落 TCP 才能被 MITM 解密。拉不起价格时用这个。
+#!author=YG
+#!system=ios
+
+[Rule]
+# QUIC 走 UDP/443，不走 TCP 就抓不到响应；拦掉后浏览器/App 会自动回落 HTTP/2
+AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-DROP
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com

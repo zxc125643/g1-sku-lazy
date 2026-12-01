@@ -1,0 +1,10 @@
+#!name=G1 土区 Ultra 5X（₺1989.99）
+#!desc=同一条锚点换成 GoogleMobile 的 20TB 档。订阅页点 5X 入口，付款弹窗变成 ₺1989.99 的 5X Ultra。
+#!author=YG
+#!system=ios
+
+[Body Rewrite]
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com

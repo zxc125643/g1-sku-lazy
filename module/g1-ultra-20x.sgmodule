@@ -1,0 +1,11 @@
+#!name=G1 土区 Ultra 20X（₺2949.99）
+#!desc=one.google.com/ai? 响应体里把 g1.ios.20tb.m.v2 换成 com.google.GoogleMobile.30tb.m。订阅页点 5X 入口，付款弹窗变成 ₺2949.99 的 20X Ultra。
+#!author=YG
+#!system=ios
+
+[Body Rewrite]
+# 主锚点：/ai? 响应里 5X 入口带的还是老 iOS 20TB 编号，换掉它就指向 GoogleMobile 的 30TB 档
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+
+[MITM]
+hostname = %APPEND% one.google.com
