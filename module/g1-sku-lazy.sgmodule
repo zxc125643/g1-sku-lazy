@@ -4,8 +4,8 @@
 #!system=ios
 
 [Body Rewrite]
-http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
-http-response https://one.google.com/ai? com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+http-response ^https://one\.google\.com/ai\?.*$ com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
 
 [MITM]
 hostname = %APPEND% one.google.com

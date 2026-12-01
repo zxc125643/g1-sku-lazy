@@ -1,11 +1,11 @@
-#!name=G1 土区 Ultra 5X（1989 里拉 · 可选派生）
-#!desc=非原始配置。同一组锚点把 30 换成 20，落到 com.google.GoogleMobile.20tb.m，付款弹窗为 1989.99 里拉的 5X Ultra。只要 20X 就别装这个。
+#!name=G1 土区 Ultra 5X（1989 里拉 可选派生）
+#!desc=非原始配置。同一组锚点把 30 换成 20，落到 com.google.GoogleMobile.20tb.m，付款弹窗为 1989.99 里拉的 5X Ultra。
 #!author=YG
 #!system=ios
 
 [Body Rewrite]
-http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
-http-response https://one.google.com/ai? com\.google\.one\.20tb\.m com.google.GoogleMobile.20tb.m
+http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
+http-response ^https://one\.google\.com/ai\?.*$ com\.google\.one\.20tb\.m com.google.GoogleMobile.20tb.m
 
 [MITM]
 hostname = %APPEND% one.google.com

@@ -4,15 +4,20 @@
 # ============================================================
 #
 # 【条目 1 · 20T 锚点】类型 http-response
-#   表达式： https://one.google.com/ai?
+#   表达式： ^https://one\.google\.com/ai\?.*$
 #   值：     g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
 #
 # 【条目 2 · 30T 锚点】类型 http-response
-#   表达式： https://one.google.com/ai?
+#   表达式： ^https://one\.google\.com/ai\?.*$
 #   值：     com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
 #
 #   两条都指向 com.google.GoogleMobile.30tb.m（2949.99 里拉 / 20X）
 #   进订阅页点「5X」那一栏，价格只在 App Store 付款弹窗里变
+#
+# ！！表达式一定要带 ^ 和 \?.*$ ！！
+#   ❌ https://one.google.com/ai?            ← 没有锚定，整条 URL 匹配不上，规则空转
+#   ❌ ^https://one.google.com/ai?.$         ← ? 没转义 + 只吃一个字符
+#   ✅ ^https://one\.google\.com/ai\?.*$
 #
 # 【必做】HTTPS 解密
 #   配置 → (i) → HTTPS 解密
@@ -26,13 +31,13 @@
 # ============================================================
 #
 # [Body Rewrite]
-# http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
-# http-response https://one.google.com/ai? com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
+# http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.30tb.m
+# http-response ^https://one\.google\.com/ai\?.*$ com\.google\.one\.30tb\.m com.google.GoogleMobile.30tb.m
 #
 # [MITM]
 # hostname = %APPEND% one.google.com
 #
 # ------------------------------------------------------------
-# 可选：只要 5X（1989.99 里拉），把上面两条的目标 30 换成 20
-# http-response https://one.google.com/ai? g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
-# http-response https://one.google.com/ai? com\.google\.one\.20tb\.m com.google.GoogleMobile.20tb.m
+# 可选：只要 5X（1989.99 里拉），把两条的目标 30 换成 20
+# http-response ^https://one\.google\.com/ai\?.*$ g1\.ios\.20tb\.m\.v2 com.google.GoogleMobile.20tb.m
+# http-response ^https://one\.google\.com/ai\?.*$ com\.google\.one\.20tb\.m com.google.GoogleMobile.20tb.m
